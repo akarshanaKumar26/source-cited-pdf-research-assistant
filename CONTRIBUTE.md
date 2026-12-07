@@ -12,7 +12,7 @@ This document defines file ownership, the agreed backend–frontend contract, an
 | `backend-development` | You, Student 1 | Develop the backend and AI pipeline modules listed below. |
 | `frontend-evaluation` | Your friend, Student 2 | Develop the interface and evaluation modules listed below. |
 
-### Your modules — `backend-development`
+### Member 1 modules — `backend-development`
 
 | Module | File | Work |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ This document defines file ownership, the agreed backend–frontend contract, an
 | Backend adapter | `src/backend.py` | Expose the agreed functions to the interface. |
 | Backend tests | `tests/backend/` | Test backend behaviour and citation metadata. |
 
-### Your friend's modules — `frontend-evaluation`
+### Member 2 modules — `frontend-evaluation`
 
 | Module | File or folder | Work |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Both contributors discuss the interface contract, review each other's work and c
 
 Assigning clear primary ownership reduces merge conflicts, though it does **not** guarantee zero conflicts—always communicate before editing shared files.
 
-### Student 1 — Backend & AI Pipeline
+### Member 1 — Backend & AI Pipeline
 **Primary files and directories:**
 - `src/pdf_parser.py`
 - `src/chunker.py`
@@ -69,7 +69,7 @@ Assigning clear primary ownership reduces merge conflicts, though it does **not*
 - Later-stage evidence verification.
 - Backend unit and integration tests.
 
-### Student 2 — Frontend, Evaluation & Documentation
+### Member 2 — Frontend, Evaluation & Documentation
 **Primary files and directories:**
 - `app.py`
 - `ui/`
@@ -154,8 +154,8 @@ answer_question(question: str) -> dict
 ## Branch Workflow
 
 We use two feature branches created from `main`:
-- `backend-development` — **Student 1**
-- `frontend-evaluation` — **Student 2**
+- `backend-development` — **Member 1**
+- `frontend-evaluation` — **Member 2**
 
 ### Daily / Feature Workflow
 1. **Update your local `main` branch:**
@@ -164,8 +164,8 @@ We use two feature branches created from `main`:
    git pull origin main
    ```
 2. **Switch to your working branch:**
-   - Student 1: `git checkout backend-development`
-   - Student 2: `git checkout frontend-evaluation`
+   - Member 1: `git checkout backend-development`
+   - Member 2: `git checkout frontend-evaluation`
    *(Optional: merge `main` into your branch if `main` has new commits: `git merge main`)*
 3. **Make changes only in your assigned files** (coordinate before touching shared files).
 4. **Commit and push to your own branch:**
@@ -175,8 +175,8 @@ We use two feature branches created from `main`:
    git push origin <your-branch-name>
    ```
 5. **Open a Pull Request (PR)** on GitHub from your branch into `main`.
-   - **Student 2:** Requires the repository owner's review and approval before merging into `main` (provided the GitHub ruleset is active).
-   - **Student 1 (Repository Owner):** Can review and merge PRs, or push directly to `main` when needed (subject to the GitHub ruleset bypass configuration).
+   - **Member 2:** Requires the repository owner's review and approval before merging into `main` (provided the GitHub ruleset is active).
+   - **Member 1 (Repository Owner):** Can review and merge PRs, or push directly to `main` when needed (subject to the GitHub ruleset bypass configuration).
 6. **Discuss any shared-file changes** before merging.
 7. **Update your working branch after the PR is merged:**
    ```powershell
@@ -191,8 +191,8 @@ We use two feature branches created from `main`:
 ## GitHub Repository Permissions & Branch Protection (`main`)
 
 Our intended policy:
-- **Student 1 (Repository Owner):** Can review/merge PRs and push directly to `main` if needed.
-- **Student 2 (Collaborator):** Must open a Pull Request and receive the owner's approval before merging into `main`. Must **not** have administrator access.
+- **Member 1 (Repository Owner):** Can review/merge PRs and push directly to `main` if needed.
+- **Member 2 (Collaborator):** Must open a Pull Request and receive the owner's approval before merging into `main`. Must **not** have administrator access.
 
 > **Important:** GitHub rulesets are not automatically active until configured on GitHub. If `main` is not yet protected, the repository owner should configure it in the GitHub web UI:
 
