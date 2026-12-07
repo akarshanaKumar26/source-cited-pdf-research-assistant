@@ -1,104 +1,70 @@
 # Contributing Guide & Collaboration Workflow
 
-This document defines file ownership, the agreed backend–frontend contract, and the Git workflow for **Source-Cited PDF Research Assistant**.
+This document defines team roles, module ownership, shared files, the agreed backend–frontend interface contract, and the Git branch workflow for **Source-Cited PDF Research Assistant**.
 
 ---
 
-## Our three branches and module assignments
+## Branches and Team Roles
 
-| Branch | Owner | Purpose |
-| --- | --- | --- |
-| `main` | Shared stable branch; repository owner manages it | Contains the integrated project. Your friend proposes changes through a pull request for your approval. |
-| `backend-development` | You, Student 1 | Develop the backend and AI pipeline modules listed below. |
-| `frontend-evaluation` | Your friend, Student 2 | Develop the interface and evaluation modules listed below. |
-
-### Member 1 modules — `backend-development`
-
-| Module | File | Work |
-| --- | --- | --- |
-| PDF parser | `src/pdf_parser.py` | Extract text and preserve document and PDF page information. |
-| Chunker | `src/chunker.py` | Split page text into searchable chunks. |
-| Embeddings | `src/embeddings.py` | Convert chunks and questions to vectors. |
-| Vector store | `src/vector_store.py` | Store and search chunk vectors. |
-| Retriever | `src/retriever.py` | Find relevant source passages for a question. |
-| Generator | `src/generator.py` | Generate an answer from retrieved passages using the local model. |
-| Verifier | `src/verifier.py` | Later check claims against cited evidence. |
-| Citations | `src/citations.py` | Map evidence IDs to real documents, pages and excerpts. |
-| Storage | `src/storage.py` | Manage local documents and metadata. |
-| Backend adapter | `src/backend.py` | Expose the agreed functions to the interface. |
-| Backend tests | `tests/backend/` | Test backend behaviour and citation metadata. |
-
-### Member 2 modules — `frontend-evaluation`
-
-| Module | File or folder | Work |
-| --- | --- | --- |
-| Application interface | `app.py` | Build the Streamlit upload, question, answer and source display. |
-| UI components and mock backend | `ui/` | Build interface helpers and mock responses for independent development. |
-| Evaluation | `evaluation/` | Prepare pilot questions, reference answers and later result analysis. |
-| Interface tests | `tests/ui/` | Test UI-related behaviour and the mock contract. |
-| Review documentation | `docs/review/` | Prepare project review materials. |
-
-Both contributors discuss the interface contract, review each other's work and coordinate changes to shared files. The mock-to-real backend integration touches `app.py`, which belongs to your friend; coordinate it together.
+| Branch | Role | Purpose |
+| :--- | :--- | :--- |
+| `main` | Shared integration branch | Contains the integrated project. Changes from feature branches are merged here via Pull Requests. |
+| `backend-development` | Member 1 — Backend and AI pipeline | Development branch for backend processing, retrieval, generation, verification, and backend tests. |
+| `frontend-evaluation` | Member 2 — Frontend and evaluation | Development branch for the Streamlit UI, mock backend, evaluation assets, UI tests, and review materials. |
 
 ---
-## Detailed Roles & File Ownership
 
-Assigning clear primary ownership reduces merge conflicts, though it does **not** guarantee zero conflicts—always communicate before editing shared files.
+## Module Ownership & Responsibilities
 
-### Member 1 — Backend & AI Pipeline
-**Primary files and directories:**
-- `src/pdf_parser.py`
-- `src/chunker.py`
-- `src/embeddings.py`
-- `src/vector_store.py`
-- `src/retriever.py`
-- `src/generator.py`
-- `src/verifier.py`
-- `src/citations.py`
-- `src/storage.py`
-- `src/backend.py`
-- `tests/backend/`
+Assigning separate branches and clear module ownership reduces merge conflicts, though it does **not** guarantee that conflicts will never occur. Always communicate before modifying shared files or cross-boundary interfaces.
 
-**Responsibilities:**
-- PDF text extraction and 1-based page metadata.
-- Text chunking.
-- Local embeddings and vector indexing.
-- Passage retrieval.
-- Ollama integration and prompt grounding.
-- Answer and citation mapping.
-- Later-stage evidence verification.
-- Backend unit and integration tests.
+### Member 1 — Backend and AI Pipeline (`backend-development`)
 
-### Member 2 — Frontend, Evaluation & Documentation
-**Primary files and directories:**
-- `app.py`
-- `ui/`
-- `evaluation/`
-- `tests/ui/`
-- `docs/review/`
+| Module | File / Directory | Responsibilities |
+| :--- | :--- | :--- |
+| PDF Parser | `src/pdf_parser.py` | Extract text page by page while preserving filename and 1-based PDF page metadata. |
+| Chunker | `src/chunker.py` | Clean extracted text and split it into searchable chunks with document and page metadata. |
+| Embeddings | `src/embeddings.py` | Convert document chunks and user questions into local vector embeddings. |
+| Vector Store | `src/vector_store.py` | Store chunk vectors and perform local similarity search. |
+| Retriever | `src/retriever.py` | Retrieve relevant source passages for a user question. |
+| Generator | `src/generator.py` | Build grounded prompts with citation IDs and generate answers using the local LLM. |
+| Verifier | `src/verifier.py` | Verify generated claims against cited passages (planned research component). |
+| Citations | `src/citations.py` | Map citation IDs to real document filenames, 1-based page numbers, and excerpts. |
+| Storage | `src/storage.py` | Manage local persistence of uploaded PDFs and chunk metadata. |
+| Backend Adapter | `src/backend.py` | Expose the agreed backend–frontend interface (`index_documents`, `answer_question`). |
+| Backend Tests | `tests/backend/` | Unit and integration tests for backend behavior, retrieval, and citation metadata. |
 
-**Responsibilities:**
-- Streamlit layout and PDF upload UI.
-- Question input, answer display, and source/citation rendering.
-- Mock backend (`ui/mock_backend.py`) for independent UI development.
-- Pilot evaluation questions and reference answers.
-- Review presentation documentation.
-- Frontend tests where useful.
+### Member 2 — Frontend and Evaluation (`frontend-evaluation`)
 
-### Shared Files (Coordinate Before Editing)
+| Module | File / Directory | Responsibilities |
+| :--- | :--- | :--- |
+| Application Interface | `app.py` | Build the Streamlit interface for PDF upload, question input, answer display, and source rendering. |
+| UI Components & Mock Backend | `ui/` | Implement UI helpers and deterministic mock responses (`ui/mock_backend.py`) for independent frontend development. |
+| Evaluation | `evaluation/` | Prepare pilot questions, reference answers, and evaluation analysis. |
+| Interface Tests | `tests/ui/` | Test UI-related behavior and adherence to the mock/backend contract. |
+| Review Documentation | `docs/review/` | Prepare project review and presentation materials. |
+
+---
+
+## Shared Files & Coordination
+
+The following files and interfaces are shared across both roles:
+
 - `README.md`
 - `CONTRIBUTE.md`
 - `requirements.txt`
 - `.gitignore`
-- Any shared interface definitions (such as function signatures in `src/backend.py` and `ui/mock_backend.py`)
+- The backend–frontend interface contract (function signatures and response schemas in `src/backend.py` and `ui/mock_backend.py`)
 
-> **Rule for shared files:** Only one person should edit a shared file at a time, after coordinating with the other team member first.
+**Coordination Rules:**
+- Coordinate before editing any shared file so only one member modifies a shared file at a time.
+- Coordinate the switch from `ui/mock_backend.py` to `src/backend.py` in `app.py` together, as it connects Member 1's backend implementation with Member 2's frontend entry point.
 
 ---
 
 ## Agreed Backend–Frontend Contract
 
-Both `src/backend.py` (real implementation, currently unimplemented stubs) and `ui/mock_backend.py` (mock for UI development) follow this interface:
+Both `src/backend.py` (currently unimplemented stubs) and `ui/mock_backend.py` (mock for UI development) follow this interface:
 
 ```python
 index_documents(pdf_paths: list[str]) -> dict
@@ -153,36 +119,34 @@ answer_question(question: str) -> dict
 
 ## Branch Workflow
 
-We use two feature branches created from `main`:
+Development takes place on two feature branches created from `main`:
 - `backend-development` — **Member 1**
 - `frontend-evaluation` — **Member 2**
 
-### Daily / Feature Workflow
-1. **Update your local `main` branch:**
+### Feature Development Workflow
+1. **Update the local `main` branch:**
    ```powershell
    git checkout main
    git pull origin main
    ```
-2. **Switch to your working branch:**
+2. **Switch to the assigned working branch:**
    - Member 1: `git checkout backend-development`
    - Member 2: `git checkout frontend-evaluation`
-   *(Optional: merge `main` into your branch if `main` has new commits: `git merge main`)*
-3. **Make changes only in your assigned files** (coordinate before touching shared files).
-4. **Commit and push to your own branch:**
+   *(Optional: merge `main` into the working branch if `main` has new commits: `git merge main`)*
+3. **Make changes within assigned modules** (coordinate before editing shared files).
+4. **Commit and push to the working branch:**
    ```powershell
-   git add <your-files>
-   git commit -m "Describe your change clearly"
-   git push origin <your-branch-name>
+   git add <files>
+   git commit -m "Describe the change clearly"
+   git push origin <branch-name>
    ```
-5. **Open a Pull Request (PR)** on GitHub from your branch into `main`.
-   - **Member 2:** Requires the repository owner's review and approval before merging into `main` (provided the GitHub ruleset is active).
-   - **Member 1 (Repository Owner):** Can review and merge PRs, or push directly to `main` when needed (subject to the GitHub ruleset bypass configuration).
+5. **Open a Pull Request (PR)** on GitHub from the feature branch into `main` for review and integration.
 6. **Discuss any shared-file changes** before merging.
-7. **Update your working branch after the PR is merged:**
+7. **Sync the working branch after the PR is merged:**
    ```powershell
    git checkout main
    git pull origin main
-   git checkout <your-branch-name>
+   git checkout <branch-name>
    git merge main
    ```
 
@@ -190,16 +154,15 @@ We use two feature branches created from `main`:
 
 ## GitHub Repository Permissions & Branch Protection (`main`)
 
-Our intended policy:
-- **Member 1 (Repository Owner):** Can review/merge PRs and push directly to `main` if needed.
-- **Member 2 (Collaborator):** Must open a Pull Request and receive the owner's approval before merging into `main`. Must **not** have administrator access.
+Recommended repository policy:
+- **Member 1 (Repository Owner):** Reviews and merges Pull Requests into `main`.
+- **Member 2 (Collaborator):** Opens Pull Requests into `main` for review and approval before merging (with **Write** role rather than **Admin**).
 
-> **Important:** GitHub rulesets are not automatically active until configured on GitHub. If `main` is not yet protected, the repository owner should configure it in the GitHub web UI:
+> **Note:** GitHub branch protection is not active by default and has not been verified as enabled in this repository's documentation. If `main` is not yet protected on GitHub, the repository owner can configure a branch ruleset in the GitHub web UI:
 
-1. Go to the repository on GitHub: **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch ruleset**.
+1. Open the repository on GitHub and go to **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch ruleset**.
 2. Name the ruleset (e.g., `Protect main`) and set **Enforcement status** to **Active**.
-3. Under **Bypass list**, add **Repository admin** (so the owner can bypass when needed; ensure Student 2 has **Write** role only, not **Admin**).
-4. Under **Target branches**, add target **Include default branch** (or pattern `main`).
+3. Under **Bypass list**, add **Repository admin** if administrative bypass is needed (ensure Member 2 has **Write** role only, not **Admin**).
+4. Under **Target branches**, target **Include default branch** (or pattern `main`).
 5. Under **Branch rules**, enable **Require a pull request before merging** and set **Required approvals** to **1**.
 6. Click **Create**.
-
