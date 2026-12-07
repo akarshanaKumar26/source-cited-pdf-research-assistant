@@ -1,0 +1,9 @@
+# Starter dependencies (lightweight UI + testing)
+streamlit>=1.32.0
+pytest>=8.0.0
+
+# Planned backend & AI pipeline dependencies (uncomment as modules are implemented)
+# pymupdf>=1.24.0
+# sentence-transformers>=3.0.0
+# faiss-cpu>=1.8.0
+# ollama>=0.3.0

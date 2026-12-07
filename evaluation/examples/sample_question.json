@@ -1,0 +1,11 @@
+{
+  "question_id": "sample-001",
+  "question": "Which dataset did the authors use in the main experiment?",
+  "expected_source": {
+    "filename": "paper.pdf",
+    "pdf_page": 5,
+    "supporting_excerpt": "The experiment used Dataset X."
+  },
+  "reference_answer": "The authors used Dataset X.",
+  "notes": "Placeholder evaluation example; replace with real pilot questions from open-access PDFs."
+}
