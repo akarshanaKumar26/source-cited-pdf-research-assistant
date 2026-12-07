@@ -4,7 +4,44 @@ This document defines file ownership, the agreed backend–frontend contract, an
 
 ---
 
-## Team Roles & File Ownership
+## Our three branches and module assignments
+
+| Branch | Owner | Purpose |
+| --- | --- | --- |
+| `main` | Shared stable branch; repository owner manages it | Contains the integrated project. Your friend proposes changes through a pull request for your approval. |
+| `backend-development` | You, Student 1 | Develop the backend and AI pipeline modules listed below. |
+| `frontend-evaluation` | Your friend, Student 2 | Develop the interface and evaluation modules listed below. |
+
+### Your modules — `backend-development`
+
+| Module | File | Work |
+| --- | --- | --- |
+| PDF parser | `src/pdf_parser.py` | Extract text and preserve document and PDF page information. |
+| Chunker | `src/chunker.py` | Split page text into searchable chunks. |
+| Embeddings | `src/embeddings.py` | Convert chunks and questions to vectors. |
+| Vector store | `src/vector_store.py` | Store and search chunk vectors. |
+| Retriever | `src/retriever.py` | Find relevant source passages for a question. |
+| Generator | `src/generator.py` | Generate an answer from retrieved passages using the local model. |
+| Verifier | `src/verifier.py` | Later check claims against cited evidence. |
+| Citations | `src/citations.py` | Map evidence IDs to real documents, pages and excerpts. |
+| Storage | `src/storage.py` | Manage local documents and metadata. |
+| Backend adapter | `src/backend.py` | Expose the agreed functions to the interface. |
+| Backend tests | `tests/backend/` | Test backend behaviour and citation metadata. |
+
+### Your friend's modules — `frontend-evaluation`
+
+| Module | File or folder | Work |
+| --- | --- | --- |
+| Application interface | `app.py` | Build the Streamlit upload, question, answer and source display. |
+| UI components and mock backend | `ui/` | Build interface helpers and mock responses for independent development. |
+| Evaluation | `evaluation/` | Prepare pilot questions, reference answers and later result analysis. |
+| Interface tests | `tests/ui/` | Test UI-related behaviour and the mock contract. |
+| Review documentation | `docs/review/` | Prepare project review materials. |
+
+Both contributors discuss the interface contract, review each other's work and coordinate changes to shared files. The mock-to-real backend integration touches `app.py`, which belongs to your friend; coordinate it together.
+
+---
+## Detailed Roles & File Ownership
 
 Assigning clear primary ownership reduces merge conflicts, though it does **not** guarantee zero conflicts—always communicate before editing shared files.
 
@@ -138,6 +175,8 @@ We use two feature branches created from `main`:
    git push origin <your-branch-name>
    ```
 5. **Open a Pull Request (PR)** on GitHub from your branch into `main`.
+   - **Student 2:** Requires the repository owner's review and approval before merging into `main` (provided the GitHub ruleset is active).
+   - **Student 1 (Repository Owner):** Can review and merge PRs, or push directly to `main` when needed (subject to the GitHub ruleset bypass configuration).
 6. **Discuss any shared-file changes** before merging.
 7. **Update your working branch after the PR is merged:**
    ```powershell
@@ -163,3 +202,4 @@ Our intended policy:
 4. Under **Target branches**, add target **Include default branch** (or pattern `main`).
 5. Under **Branch rules**, enable **Require a pull request before merging** and set **Required approvals** to **1**.
 6. Click **Create**.
+
