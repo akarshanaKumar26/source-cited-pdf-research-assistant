@@ -18,7 +18,50 @@ A locally runnable research assistant for text-based PDF documents that answers 
 
 ## System Architecture
 
-![System Architecture](docs/architecture/system-architecture.png)
+```mermaid
+flowchart TD
+    subgraph UI["1. User Interface (Streamlit)"]
+        direction LR
+        Upload["Upload One or More PDFs"]
+        Ask["Ask a Question"]
+        Display["View Answer, Filename, PDF Page & Excerpt"]
+    end
+
+    subgraph Ingestion["2. Document Ingestion Pipeline"]
+        Extract["Extract Text Page by Page (PyMuPDF)"]
+        CleanChunk["Clean & Split Text into Chunks"]
+        Metadata["Attach Document & 1-Based Page Metadata"]
+        EmbedDoc["Generate Embeddings (all-MiniLM-L6-v2)"]
+        MetaStore[("Local PDFs & Chunk Metadata")]
+        VectorStore[("Local Vector Search Index")]
+
+        Extract --> CleanChunk --> Metadata
+        Metadata --> EmbedDoc --> VectorStore
+        Metadata --> MetaStore
+    end
+
+    subgraph QA["3. Question Answering Pipeline"]
+        EmbedQ["Process & Embed User Question"]
+        Retrieve["Retrieve Relevant Passages"]
+        Prompt["Build Grounded Prompt with Citation IDs"]
+        Generate["Generate Answer (Qwen3 via Ollama)"]
+        Verify["Verify Claims Against Cited Passages (Planned)"]
+        Decision{"Evidence Sufficient?"}
+        Supported["Supported Answer"]
+        PartialOrInsuff["Partially Supported or Insufficient-Evidence Outcome"]
+
+        EmbedQ --> Retrieve --> Prompt --> Generate --> Verify --> Decision
+        Decision -- "Yes" --> Supported
+        Decision -- "Partial / No" --> PartialOrInsuff
+    end
+
+    Upload --> Extract
+    Ask --> EmbedQ
+    VectorStore --> Retrieve
+    MetaStore --> Retrieve
+    Supported --> Display
+    PartialOrInsuff --> Display
+```
 
 *Figure 1: Planned system architecture showing the User Interface, Document Ingestion pipeline, and Question Answering pipeline with evidence verification.*
 
